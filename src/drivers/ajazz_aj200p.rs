@@ -1,6 +1,6 @@
 //! AJAZZ / AUSDOM / COMPX mice on their 2.4 GHz receivers (VID 363C).
 //!
-//! Two protocol families reply to the same vendor query [0x0B, 0x13, 0x00] on the vendor
+//! Two protocol families reply to the same vendor request [0x0B, 0x13, 0x00] on the vendor
 //! collection at FFA0:0002 (usage page 0xFFA0, usage 0x0002):
 //!
 //!   * Old AJAZZ (e.g. AJ200P, AJ159, documented by OpenMouse mouse-protocol):
