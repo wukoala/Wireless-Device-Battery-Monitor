@@ -1,4 +1,4 @@
-# BatteryHub: 한국어. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: 한국어. Each line: English text = translation (see src/i18n.rs).
 @code = ko
 @name = 한국어
 @decimal = .
@@ -222,6 +222,7 @@ Corsair receiver = Corsair 수신기
 USB base station = USB 베이스 스테이션
 UWB base station = UWB 베이스 스테이션
 Wireless adapter = 무선 어댑터
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display}(왼쪽)
 {display} (right) = {display}(오른쪽)
 {display} (above) = {display}(위)

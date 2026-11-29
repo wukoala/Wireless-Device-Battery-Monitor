@@ -1,4 +1,4 @@
-# BatteryHub: Čeština. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: Čeština. Each line: English text = translation (see src/i18n.rs).
 @code = cs
 @name = Čeština
 @decimal = ,
@@ -222,6 +222,7 @@ Corsair receiver = Přijímač Corsair
 USB base station = Základnová stanice USB
 UWB base station = Základnová stanice UWB
 Wireless adapter = Bezdrátový adaptér
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (vlevo)
 {display} (right) = {display} (vpravo)
 {display} (above) = {display} (nahoře)

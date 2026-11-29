@@ -1,4 +1,4 @@
-# BatteryHub: 简体中文. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: 简体中文. Each line: English text = translation (see src/i18n.rs).
 @code = zh-CN
 @name = 简体中文
 @decimal = .
@@ -222,6 +222,7 @@ Corsair receiver = Corsair 接收器
 USB base station = USB 底座
 UWB base station = UWB 底座
 Wireless adapter = 无线适配器
+USB wired (charging) = USB 有线（充电中）
 {display} (left) = {display}（左侧）
 {display} (right) = {display}（右侧）
 {display} (above) = {display}（上方）

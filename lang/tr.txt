@@ -1,4 +1,4 @@
-# BatteryHub: Türkçe. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: Türkçe. Each line: English text = translation (see src/i18n.rs).
 @code = tr
 @name = Türkçe
 @decimal = ,
@@ -222,6 +222,7 @@ Corsair receiver = Corsair alıcı
 USB base station = USB baz istasyonu
 UWB base station = UWB baz istasyonu
 Wireless adapter = Kablosuz adaptör
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (sol)
 {display} (right) = {display} (sağ)
 {display} (above) = {display} (üst)

@@ -1,4 +1,4 @@
-# BatteryHub: ไทย. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: ไทย. Each line: English text = translation (see src/i18n.rs).
 @code = th
 @name = ไทย
 @decimal = .
@@ -222,6 +222,7 @@ Corsair receiver = ตัวรับสัญญาณ Corsair
 USB base station = สถานีฐาน USB
 UWB base station = สถานีฐาน UWB
 Wireless adapter = อะแดปเตอร์ไร้สาย
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (ซ้าย)
 {display} (right) = {display} (ขวา)
 {display} (above) = {display} (บน)

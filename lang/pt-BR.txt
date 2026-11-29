@@ -1,4 +1,4 @@
-# BatteryHub: Português (Brasil). Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: Português (Brasil). Each line: English text = translation (see src/i18n.rs).
 @code = pt-BR
 @name = Português (Brasil)
 @decimal = ,
@@ -222,6 +222,7 @@ Corsair receiver = Receptor Corsair
 USB base station = Base USB
 UWB base station = Base UWB
 Wireless adapter = Adaptador sem fio
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (à esquerda)
 {display} (right) = {display} (à direita)
 {display} (above) = {display} (acima)

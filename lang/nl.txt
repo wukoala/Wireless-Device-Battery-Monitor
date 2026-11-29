@@ -1,4 +1,4 @@
-# BatteryHub: Nederlands. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: Nederlands. Each line: English text = translation (see src/i18n.rs).
 @code = nl
 @name = Nederlands
 @decimal = ,
@@ -222,6 +222,7 @@ Corsair receiver = Corsair-ontvanger
 USB base station = USB-basisstation
 UWB base station = UWB-basisstation
 Wireless adapter = Draadloze adapter
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (links)
 {display} (right) = {display} (rechts)
 {display} (above) = {display} (boven)

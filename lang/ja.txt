@@ -1,4 +1,4 @@
-# BatteryHub: 日本語. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: 日本語. Each line: English text = translation (see src/i18n.rs).
 @code = ja
 @name = 日本語
 @decimal = .
@@ -222,6 +222,7 @@ Corsair receiver = Corsair レシーバー
 USB base station = USB ベースステーション
 UWB base station = UWB ベースステーション
 Wireless adapter = ワイヤレスアダプター
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (左)
 {display} (right) = {display} (右)
 {display} (above) = {display} (上)

@@ -1,4 +1,4 @@
-# BatteryHub: Magyar. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: Magyar. Each line: English text = translation (see src/i18n.rs).
 @code = hu
 @name = Magyar
 @decimal = ,
@@ -222,6 +222,7 @@ Corsair receiver = Corsair vevő
 USB base station = USB-s bázisállomás
 UWB base station = UWB-s bázisállomás
 Wireless adapter = Vezeték nélküli adapter
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (balra)
 {display} (right) = {display} (jobbra)
 {display} (above) = {display} (fent)

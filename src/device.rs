@@ -253,7 +253,7 @@ impl DeviceStatus {
 }
 
 /// Connection names drivers use, translated where they are shown.
-pub const CONNECTIONS: [&str; 10] = [
+pub const CONNECTIONS: [&str; 11] = [
     n_("2.4 GHz receiver"),
     n_("2.4 GHz dongle"),
     n_("USB cable"),
@@ -264,6 +264,7 @@ pub const CONNECTIONS: [&str; 10] = [
     n_("USB base station"),
     n_("UWB base station"),
     n_("Wireless adapter"),
+    n_("USB wired (charging)"),
 ];
 
 /// Shared state handed through the driver chain. A driver claims a (vid, pid) once it has handled

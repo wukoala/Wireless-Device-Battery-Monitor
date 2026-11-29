@@ -1,4 +1,4 @@
-# BatteryHub: English, the program's own texts. This file lists every text and is the
+﻿# BatteryHub: English, the program's own texts. This file lists every text and is the
 # template for new languages (see src/i18n.rs).
 @code = en
 @name = English
@@ -223,6 +223,7 @@ Corsair receiver = Corsair receiver
 USB base station = USB base station
 UWB base station = UWB base station
 Wireless adapter = Wireless adapter
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (left)
 {display} (right) = {display} (right)
 {display} (above) = {display} (above)

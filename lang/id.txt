@@ -1,4 +1,4 @@
-# BatteryHub: Bahasa Indonesia. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: Bahasa Indonesia. Each line: English text = translation (see src/i18n.rs).
 @code = id
 @name = Bahasa Indonesia
 @decimal = ,
@@ -222,6 +222,7 @@ Corsair receiver = Penerima Corsair
 USB base station = Stasiun dasar USB
 UWB base station = Stasiun dasar UWB
 Wireless adapter = Adaptor nirkabel
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (kiri)
 {display} (right) = {display} (kanan)
 {display} (above) = {display} (atas)

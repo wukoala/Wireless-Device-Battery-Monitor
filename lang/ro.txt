@@ -1,4 +1,4 @@
-# BatteryHub language file (UTF-8).
+﻿# BatteryHub language file (UTF-8).
 # Each line: English text = translation. Keep {placeholders} and \n (line break) as they are.
 # Change @code (e.g. "eo") and @name (the language's own name), save the file, then pick it in
 # the right-click menu: Language. A line left empty, or removed, shows the English text.
@@ -254,6 +254,7 @@ Widget = Widget
 Widget position = Poziția widgetului
 Windows language = Limba Windows
 Wireless adapter = Adaptor wireless
+USB wired (charging) = USB wired (charging)
 about {time} left = aproximativ {time} rămase
 asleep = în repaus
 asleep, last known level = în repaus, ultimul nivel cunoscut

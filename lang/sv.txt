@@ -1,4 +1,4 @@
-# BatteryHub: Svenska. Each line: English text = translation (see src/i18n.rs).
+﻿# BatteryHub: Svenska. Each line: English text = translation (see src/i18n.rs).
 @code = sv
 @name = Svenska
 @decimal = ,
@@ -222,6 +222,7 @@ Corsair receiver = Corsair-mottagare
 USB base station = USB-basstation
 UWB base station = UWB-basstation
 Wireless adapter = Trådlös adapter
+USB wired (charging) = USB wired (charging)
 {display} (left) = {display} (vänster)
 {display} (right) = {display} (höger)
 {display} (above) = {display} (ovanför)
