@@ -87,7 +87,7 @@ fn read(c: &HidColl) -> Option<(i32, bool)> {
 fn debug(msg: &str) {
     // Always write — env-var gating was unreliable across launch methods.
     use std::io::Write;
-    if let Ok(dir) = std::env::temp_dir().to_str() {
+    if let Some(dir) = std::env::temp_dir().to_str() {
         let path = format!("{}\\bh2.log", dir);
         if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&path) {
             let _ = writeln!(f, "ajazz {msg}");
@@ -99,16 +99,16 @@ fn find_vendor_collections(ctx: &PollContext, vid: u16, pid: u16) -> Vec<HidColl
     // First, grab *all* collections of this VID/PID pair so we can log their page/usage.
     let all: Vec<HidColl> = ctx.find(vid, pid, |_| true);
     if !all.is_empty() {
-        debug(&format!("{:04X}:{:04X} has {} collections:", hex4(vid), hex4(pid), all.len()));
+        debug(&format!("{vid:04X}:{pid:04X} has {} collections:", all.len()));
         for c in &all {
             debug(&format!(
                 "  if{} page=0x{:04X} usage=0x{:04X} in={} out={} feat={}",
-                c.iface(), hex4(c.page()), hex4(c.usage()),
+                c.iface, c.page(), c.usage(),
                 c.in_len(), c.out_len(), c.feat_len(),
             ));
         }
     } else {
-        debug(&format!("{:04X}:{:04X} has NO collections at all", hex4(vid), hex4(pid)));
+        debug(&format!("{vid:04X}:{pid:04X} has NO collections at all"));
     }
     // Try FFA0:0002 first (traditional AJAZZ / ausdomhub), then FF02:0002 (COMPX).
     let mut out: Vec<HidColl> = all.iter()
@@ -121,8 +121,7 @@ fn find_vendor_collections(ctx: &PollContext, vid: u16, pid: u16) -> Vec<HidColl
         .collect();
     if out.is_empty() {
         debug(&format!(
-            "{:04X}:{:04X} no FFA0:0002 or FF02:0002 — fallback to any with out>=3 in>=6",
-            hex4(vid), hex4(pid)
+            "{vid:04X}:{pid:04X} no FFA0:0002 or FF02:0002 — fallback to any with out>=3 in>=6"
         ));
         out = all.into_iter().filter(|c| c.out_len() >= 3 && c.in_len() >= 6).collect();
     }
@@ -135,10 +134,10 @@ fn poll_one(ctx: &mut PollContext, pid: u16, default_name: &str) {
     }
     let colls = find_vendor_collections(ctx, VID, pid);
     if colls.is_empty() {
-        debug(&format!("poll_one 363C:{:04X} — no collections matched at all", hex4(pid)));
+        debug(&format!("poll_one 363C:{pid:04X} — no collections matched at all"));
         return;
     }
-    debug(&format!("poll_one 363C:{:04X} — {} candidates, trying read...", hex4(pid), colls.len()));
+    debug(&format!("poll_one 363C:{pid:04X} — {} candidates, trying read...", colls.len()));
     let product = crate::report::clean_name(&hid::product_string(&colls[0]));
     let name = if product.is_empty() || product == "?" {
         default_name.to_string()
@@ -156,11 +155,11 @@ fn poll_one(ctx: &mut PollContext, pid: u16, default_name: &str) {
     };
     let s = match colls.iter().find_map(read) {
         Some((percent, charging)) => {
-            debug(&format!("363C:{:04X} — READ OK level={}% charging={}", hex4(pid), percent, charging));
+            debug(&format!("363C:{pid:04X} — READ OK level={}% charging={}", percent, charging));
             DeviceStatus { percent, charging, ..base }
         }
         None => {
-            debug(&format!("363C:{:04X} — READ FAILED (no reply or parse mismatch)", hex4(pid)));
+            debug(&format!("363C:{pid:04X} — READ FAILED (no reply or parse mismatch)"));
             DeviceStatus { connected: false, ..base }
         }
     };
