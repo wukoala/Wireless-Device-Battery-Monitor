@@ -28,32 +28,54 @@ fn poll_wgi(ctx: &mut PollContext) -> (usize, usize) {
         let _ = RawGameController::RawGameControllers();
         sleep_ms(300);
     }
-    let Ok(list) = RawGameController::RawGameControllers() else { return (0, 0) };
+    fn xdbg(msg: &str) {
+        use std::io::Write;
+        if let Some(dir) = std::env::temp_dir().to_str() {
+            let path = format!("{}\\bh2.log", dir);
+            if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&path) {
+                let _ = writeln!(f, "xinput {msg}");
+            }
+        }
+    }
+    let Ok(list) = RawGameController::RawGameControllers() else {
+        xdbg("poll_wgi: RawGameControllers failed");
+        return (0, 0);
+    };
+    let count = list.Size().unwrap_or(0);
+    xdbg(&format!("poll_wgi: found {count} raw controllers"));
     let (mut added, mut third) = (0, 0);
-    for i in 0..list.Size().unwrap_or(0) {
+    for i in 0..count {
         let Ok(raw) = list.GetAt(i) else { continue };
         let vid = raw.HardwareVendorId().unwrap_or(0);
         let pid = raw.HardwareProductId().unwrap_or(0);
+        let name = raw.DisplayName().map(|h| h.to_string()).unwrap_or_default();
+        xdbg(&format!("  [{i}] vid={vid:04X} pid={pid:04X} name={name}"));
         if ctx.is_claimed(vid, pid) || !wgi_vendor(vid) {
+            xdbg(&format!("    → skipped (claimed={}, wgi_vendor={})", ctx.is_claimed(vid, pid), wgi_vendor(vid)));
             continue;
         }
-        let Ok(report) = raw.TryGetBatteryReport() else { continue };
+        let Ok(report) = raw.TryGetBatteryReport() else {
+            xdbg("    → TryGetBatteryReport failed");
+            continue;
+        };
         let rem = report.RemainingCapacityInMilliwattHours().and_then(|r| r.Value()).unwrap_or(0);
         let full = report.FullChargeCapacityInMilliwattHours().and_then(|r| r.Value()).unwrap_or(0);
         let st = report.Status().unwrap_or(BatteryStatus::NotPresent);
+        xdbg(&format!("    battery: rem={rem} full={full} status={st:?}"));
         if full <= 0 || st == BatteryStatus::NotPresent {
+            xdbg("    → skipped (no battery)");
             continue;
         }
-        let mut name = raw.DisplayName().map(|h| h.to_string()).unwrap_or_default();
-        if name.is_empty() {
-            name = "Xbox controller".into();
+        let mut final_name = name;
+        if final_name.is_empty() {
+            final_name = "Xbox controller".into();
         }
         if vid == 0x3537 {
-            name = "GameSir controller".into();
+            final_name = "GameSir controller".into();
         }
         let s = DeviceStatus {
             key: format!("xbox:{}:{}", hex4(pid), i),
-            name,
+            name: final_name,
             kind: DeviceKind::Gamepad,
             via: "Xbox Wireless / Bluetooth".into(),
             percent: clamp100(rem * 100 / full),
