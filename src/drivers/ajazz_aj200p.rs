@@ -85,12 +85,10 @@ fn read(c: &HidColl) -> Option<(i32, bool)> {
 }
 
 fn debug(msg: &str) {
-    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    if *ON.get_or_init(|| std::env::var_os("BH_DEBUG").is_some()) {
-        // write to %TEMP%\bh2.log (same file taskbar.rs uses for dbg_log)
-        let Ok(dir) = std::env::temp_dir().to_str() else { return };
+    // Always write — env-var gating was unreliable across launch methods.
+    use std::io::Write;
+    if let Ok(dir) = std::env::temp_dir().to_str() {
         let path = format!("{}\\bh2.log", dir);
-        use std::io::Write;
         if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&path) {
             let _ = writeln!(f, "ajazz {msg}");
         }
