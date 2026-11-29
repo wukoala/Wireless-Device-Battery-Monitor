@@ -73,7 +73,8 @@ fn poll_wgi(ctx: &mut PollContext) -> (usize, usize) {
 fn query(user: u32, ty: BATTERY_DEVTYPE) -> Option<XINPUT_BATTERY_INFORMATION> {
     let mut bi = XINPUT_BATTERY_INFORMATION::default();
     let ok = unsafe { XInputGetBatteryInformation(user, ty, &mut bi) } == 0;
-    (ok && bi.BatteryType != BATTERY_TYPE_DISCONNECTED && bi.BatteryType != BATTERY_TYPE_WIRED).then_some(bi)
+    // Accept WIRED too — user wants to see "charging" when controller is plugged in.
+    (ok && bi.BatteryType != BATTERY_TYPE_DISCONNECTED).then_some(bi)
 }
 
 // XInput 1.4 exposes the slot's VID/PID via ordinal 108 (also used by SDL).
@@ -158,12 +159,14 @@ pub fn poll(ctx: &mut PollContext) {
                 BATTERY_LEVEL_MEDIUM => (60, "Medium"),
                 _ => (100, "Full"),
             };
+            let is_wired = bi.BatteryType == BATTERY_TYPE_WIRED;
             ctx.out.push(DeviceStatus {
                 key: format!("xinput:{}:{}", user, ty.0),
                 name: if is_pad { format!("Xbox controller {}", user + 1) } else { "Xbox headset".into() },
                 kind: if is_pad { DeviceKind::Gamepad } else { DeviceKind::Headset },
-                via: "Xbox Wireless".into(),
+                via: if is_wired { "USB wired (charging)".into() } else { "Xbox Wireless".into() },
                 percent,
+                charging: is_wired,  // wired = charging
                 level_text: text.into(),
                 xinput_product: if is_pad { product } else { None },
                 ..Default::default()
